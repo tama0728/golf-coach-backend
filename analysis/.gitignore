@@ -1,0 +1,208 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# celery beat schedule file
+celerybeat-schedule
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Analysis specific files
+uploads/*
+!uploads/.gitkeep
+!uploads/README.md
+
+processed/*
+!processed/.gitkeep
+!processed/README.md
+
+# Video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.webm
+*.m4v
+
+# Image files
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.svg
+
+# Archive files
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Model files
+models/
+*.pkl
+*.h5
+*.pb
+*.onnx
+*.tflite
+
+# MediaPipe cache
+.mediapipe/
+
+# Temporary analysis files
+temp_analysis/
+temp_frames/
+temp_videos/
+
+# Results backup
+results_backup/
+analysis_backup/
+
+# Performance logs
+performance.log
+timing.log
+
+# Error logs
+error.log
+debug.log
+
+# Configuration backups
+config_backup/
+
+# Test data
+test_data/
+sample_videos/
+
+# Memory dumps
+*.dump
+core.*
+
+# Profiling data
+*.prof
+*.cprof
+
+# TensorBoard logs
+logs/
+tensorboard/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Research notes
+notes/
+experiments/
+research/

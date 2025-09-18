@@ -1,0 +1,126 @@
+# Database data files
+data/
+mysql-data/
+mariadb-data/
+
+# Database dumps and backups
+*.sql
+*.dump
+*.backup
+backup_*.sql
+backup_*.sql.gz
+*_backup.sql
+*.sql.gz
+*.sql.bz2
+
+# Database logs
+logs/
+*.log
+error.log
+slow.log
+general.log
+binary.log
+
+# MySQL/MariaDB specific
+mysql-bin.*
+*.pid
+*.err
+*.sock
+auto.cnf
+
+# Temporary database files
+tmp/
+temp/
+*.tmp
+
+# SSL certificates and keys
+ssl/
+*.crt
+*.key
+*.pem
+*.p12
+*.jks
+
+# Configuration files with sensitive data
+my.cnf
+mysql.conf
+mariadb.conf
+config.cnf
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker volumes data
+docker-data/
+volumes/
+
+# Replication files
+relay-log.*
+master.info
+relay-log.info
+
+# InnoDB files
+ib_logfile*
+ibdata*
+*.ibd
+
+# Performance schema
+performance_schema/
+
+# Test databases
+test_*.sql
+*_test.sql
+
+# Migration files backup
+migrations_backup/
+
+# Schema backup
+schema_backup/
+
+# User data backup
+user_backup/
+
+# Monitoring and stats
+stats/
+monitoring/
+*.stats
+
+# Recovery files
+recovery/
+*.recovery
+
+# Audit logs
+audit/
+*.audit
+
+# Cluster configuration
+cluster.cnf
+wsrep.cnf
+
+# Galera specific
+grastate.dat
+gvwstate.dat
+
+# Database maintenance scripts output
+maintenance_output/
+optimize_output/
+
+# Benchmark results
+benchmark/
+sysbench/
+
+# Database profiling
+profile/
+*.profile

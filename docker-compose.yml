@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # Database Service (MariaDB)
+  db:
+    image: mariadb:10.11
+    container_name: golf-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-golf_root_2024}
+      MYSQL_DATABASE: ${DB_NAME:-golf_coach_db}
+      MYSQL_USER: ${DB_USER:-golf_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-golf_pass_2024}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d
+    networks:
+      - golf-network
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Backend Service (Node.js/Express)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: golf-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      DB_HOST: db
+      DB_USER: ${DB_USER:-golf_user}
+      DB_PASSWORD: ${DB_PASSWORD:-golf_pass_2024}
+      DB: ${DB_NAME:-golf_coach_db}
+      JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-this}
+      ANALYSIS_SERVICE_URL: http://analysis:5005
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - golf-network
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Analysis Service (Python/Flask)
+  analysis:
+    build:
+      context: ./analysis
+      dockerfile: Dockerfile
+    container_name: golf-analysis
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: production
+      PYTHONUNBUFFERED: 1
+    networks:
+      - golf-network
+    ports:
+      - "5005:5005"
+    volumes:
+      - analysis_uploads:/app/uploads
+      - analysis_processed:/app/processed
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    container_name: golf-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - backend
+      - analysis
+    networks:
+      - golf-network
+
+volumes:
+  db_data:
+    driver: local
+  analysis_uploads:
+    driver: local
+  analysis_processed:
+    driver: local
+
+networks:
+  golf-network:
+    driver: bridge
