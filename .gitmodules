@@ -1,0 +1,6 @@
+[submodule "golf-analysis"]
+	path = golf-analysis
+	url = https://github.com/tama0728/golf-analysis.git
+[submodule "golf-back"]
+	path = golf-back
+	url = https://github.com/tama0728/golf-back.git
